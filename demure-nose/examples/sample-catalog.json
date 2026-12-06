@@ -1,0 +1,14 @@
+[
+ {"id": "S01", "name": "Citrus Dawn", "top": ["bergamot", "lemon", "grapefruit"], "heart": ["neroli", "tea"], "base": ["musk", "cedarwood"]},
+ {"id": "S02", "name": "Velvet Rose", "top": ["pink pepper", "lychee"], "heart": ["rose", "peony"], "base": ["musk", "patchouli"]},
+ {"id": "S03", "name": "Smoked Oud", "top": ["saffron"], "heart": ["rose", "leather"], "base": ["oud", "incense", "amber"]},
+ {"id": "S04", "name": "Vanilla Cloud", "top": ["pear"], "heart": ["heliotrope", "almond"], "base": ["vanilla", "tonka bean", "benzoin"]},
+ {"id": "S05", "name": "Sea Breeze", "top": ["sea notes", "mint", "lime"], "heart": ["sage", "rosemary"], "base": ["ambergris", "driftwood"]},
+ {"id": "S06", "name": "White Garden", "top": ["mandarin"], "heart": ["jasmine", "tuberose", "orange blossom"], "base": ["sandalwood", "musk"]},
+ {"id": "S07", "name": "Tobacco Night", "top": ["cinnamon", "cardamom"], "heart": ["tobacco", "honey"], "base": ["vanilla", "tonka bean", "cedarwood"]},
+ {"id": "S08", "name": "Green Fig", "top": ["green leaves", "galbanum"], "heart": ["fig leaf", "violet leaf"], "base": ["vetiver", "cedarwood"]},
+ {"id": "S09", "name": "Powder Iris", "top": ["aldehydes", "bergamot"], "heart": ["iris", "violet"], "base": ["musk", "sandalwood"]},
+ {"id": "S10", "name": "Caramel Kiss", "top": ["strawberry", "red berries"], "heart": ["caramel", "praline"], "base": ["vanilla", "musk"]},
+ {"id": "S11", "name": "Lavender Barber", "top": ["lavender", "bergamot"], "heart": ["geranium", "fougere accord"], "base": ["oakmoss", "tonka bean"]},
+ {"id": "S12", "name": "Vetiver Earth", "top": ["grapefruit", "black pepper"], "heart": ["cypriol"], "base": ["vetiver", "patchouli", "earth"]}
+]
