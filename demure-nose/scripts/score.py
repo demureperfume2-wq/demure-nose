@@ -58,7 +58,9 @@ def score_pair(a: dict, b: dict, atlas: dict, wheel: list[str], heat: bool = Fal
     if shared:
         reasons.append("Shared bridge: " + ", ".join(shared))
     if links:
-        reasons.append("Classic pairings: " + ", ".join(f"{x} + {y}" for x, y in links))
+        shown = ", ".join(f"{x} + {y}" for x, y in links[:6])
+        more = f" and {len(links) - 6} more" if len(links) > 6 else ""
+        reasons.append(f"Classic pairings: {shown}{more}")
     if fa and fb:
         reasons.append(f"Families: {fa} + {fb} ({'neighbours' if family >= 0.7 else 'contrast'})")
     missing = [t for t in TIERS if not union[t]]

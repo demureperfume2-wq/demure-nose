@@ -42,3 +42,10 @@ def test_total_in_range_and_reasons(atlas, wheel):
     r = score_pair(P(heart=["rose"]), P(heart=["rose"], base=["oud"]), atlas, wheel, learned=0.5)
     assert 0 <= r["total"] <= 1
     assert any("rose" in line for line in r["reasons"])
+
+
+def test_pairings_reason_capped(atlas, wheel):
+    big_a = P(top=["bergamot", "lemon", "pink pepper"], heart=["rose", "jasmine", "iris"], base=["musk", "vanilla", "amber"])
+    big_b = P(top=["mandarin", "cardamom"], heart=["orange blossom", "tuberose"], base=["sandalwood", "patchouli", "oud"])
+    line = next(r for r in score_pair(big_a, big_b, atlas, wheel)["reasons"] if r.startswith("Classic pairings"))
+    assert line.count("+") <= 6 and "more" in line
