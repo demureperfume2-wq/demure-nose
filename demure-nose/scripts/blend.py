@@ -140,22 +140,20 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
             results.append({"ids": [x["id"], y["id"]], "names": [x["name"], y["name"]],
                             "score": pair(x, y)})
     results.sort(key=lambda r: (-r["score"]["total"], -r["score"]["links"]))
-    if anchor:
-        results = results[:top]
-    else:
-        picked, used, seen_sets = [], {}, set()
-        for r in results:
-            stems = [_stem(n) for n in r["names"]]
-            if frozenset(stems) in seen_sets:
-                continue
-            if all(used.get(st, 0) < MAX_APPEARANCES for st in stems):
-                picked.append(r)
-                seen_sets.add(frozenset(stems))
-                for st in stems:
-                    used[st] = used.get(st, 0) + 1
-            if len(picked) == top:
-                break
-        results = picked
+    # Keep the shortlist varied: no repeated scent pair, each scent at most twice (the anchor is exempt).
+    picked, used, seen_sets = [], {}, set()
+    for r in results:
+        stems = [_stem(n) for n in r["names"]]
+        if frozenset(stems) in seen_sets:
+            continue
+        if all(used.get(st, 0) < MAX_APPEARANCES or (a and st == _stem(a["name"])) for st in stems):
+            picked.append(r)
+            seen_sets.add(frozenset(stems))
+            for st in stems:
+                used[st] = used.get(st, 0) + 1
+        if len(picked) == top:
+            break
+    results = picked
     for r in results:
         r["ladder"] = ratio_ladder(r["ids"], catalog, atlas, heat)
     return results

@@ -156,3 +156,12 @@ def test_trio_reasons_merged(ctx):
     for b in rank_blends(perfumes, atlas, wheel, size=3, top=3):
         labels = [r.split(":")[0] for r in b["score"]["reasons"]]
         assert len(labels) == len(set(labels)), labels
+
+
+def test_anchor_results_skip_variants(ctx):
+    atlas, wheel, _, _ = ctx
+    hub = {"id": "H", "name": "Hub", "top": ["saffron"], "heart": ["rose"], "base": ["oud", "amber"]}
+    g1 = {"id": "G1", "name": "Good Girl", "top": ["almond"], "heart": ["jasmine"], "base": ["tonka bean", "vanilla"]}
+    g2 = dict(g1, id="G2", name="Good Girl E", top=["coffee"])
+    names = [r["names"][1] for r in rank_blends([hub, g1, g2], atlas, wheel, anchor="Hub")]
+    assert len(names) == 1
