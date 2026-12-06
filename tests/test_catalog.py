@@ -37,3 +37,11 @@ def test_duplicate_id_raises(tmp_path):
     p = _write(tmp_path, [{"id": "P1", "name": "X", "base": ["musk"]}, {"id": "P1", "name": "Y", "base": ["oud"]}])
     with pytest.raises(ValueError):
         load_catalog(p, load_atlas())
+
+
+def test_bad_entries_do_not_crash(tmp_path):
+    p = _write(tmp_path, [{"id": "P1", "name": "X", "top": "bergamot, lemon", "heart": [None, "rose"], "base": ["musk"]}])
+    perfumes, report = load_catalog(p, load_atlas())
+    assert perfumes[0]["top"] == ["bergamot", "lemon"]
+    assert perfumes[0]["heart"] == ["rose"]
+    assert report == {}

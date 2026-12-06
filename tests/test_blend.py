@@ -127,3 +127,32 @@ def test_variant_blends_not_repeated(ctx):
            {"id": "Y", "name": "Rose Y", "top": ["bergamot"], "heart": ["rose"], "base": ["musk"]}]
     stems = [frozenset(n.lower().removesuffix(" e") for n in r["names"]) for r in rank_blends(cat, atlas, wheel)]
     assert len(stems) == len(set(stems))
+
+
+def test_numbered_oils_are_different_scents(ctx):
+    atlas, wheel, _, _ = ctx
+    a = {"id": "A", "name": "Oud 24", "top": ["saffron"], "heart": ["rose"], "base": ["oud"]}
+    b = {"id": "B", "name": "Oud 75", "top": ["bergamot"], "heart": ["jasmine"], "base": ["amber", "vanilla"]}
+    assert rank_blends([a, b], atlas, wheel)
+
+
+def test_cli_all_pairs_skipped_message(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps([{"id": "A", "name": "Good Girl", "base": ["musk"]},
+                             {"id": "B", "name": "Good Girl E", "base": ["musk"]}]))
+    out = subprocess.run([sys.executable, str(CLI), "--catalog", str(p)], capture_output=True, text=True)
+    assert "All pairs were skipped as versions of the same scent" in out.stdout
+
+
+def test_cli_duplicate_id_one_line_error(tmp_path):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps([{"id": "A", "name": "X", "base": ["musk"]}, {"id": "A", "name": "Y", "base": ["oud"]}]))
+    out = subprocess.run([sys.executable, str(CLI), "--catalog", str(p)], capture_output=True, text=True)
+    assert "Traceback" not in out.stderr and "Duplicate perfume id: A" in out.stderr
+
+
+def test_trio_reasons_merged(ctx):
+    atlas, wheel, perfumes, _ = ctx
+    for b in rank_blends(perfumes, atlas, wheel, size=3, top=3):
+        labels = [r.split(":")[0] for r in b["score"]["reasons"]]
+        assert len(labels) == len(set(labels)), labels

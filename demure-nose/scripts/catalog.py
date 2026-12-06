@@ -18,7 +18,12 @@ def load_catalog(path: Path, atlas: dict) -> tuple[list[dict], dict[str, list[st
         p = {"id": pid, "name": item.get("name", pid)}
         for tier in TIERS:
             notes = []
-            for n in item.get(tier, []) or []:
+            entry = item.get(tier) or []
+            if isinstance(entry, str):  # "bergamot, lemon"
+                entry = entry.split(",")
+            for n in entry:
+                if not isinstance(n, str) or not n.strip():
+                    continue
                 canon = normalize_note(n, atlas)
                 if canon is None:
                     report.setdefault(pid, []).append(n)

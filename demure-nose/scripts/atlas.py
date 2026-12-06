@@ -11,6 +11,10 @@ _PREFIXES = ("madagascar", "bulgarian", "turkish", "italian", "sicilian", "calab
              "cambodian", "absolute", "essence", "natural", "wild", "fresh", "sweet")
 
 
+# Words that usually describe the form of a note rather than name it.
+_QUALIFIERS = {"leaves", "leaf", "milk", "tea", "water", "oil", "flower", "flowers", "blossom", "wood", "woods"}
+
+
 def load_atlas(path: Path | None = None) -> dict[str, dict]:
     entries = json.loads((path or REF / "notes-atlas.json").read_text(encoding="utf-8"))
     return {e["name"]: e for e in entries}
@@ -54,10 +58,13 @@ def _match(raw: str, table: dict[str, str]) -> str | None:
         if k in table:
             return table[k]
     words = re.sub(r"[^a-z ]", "", key).split()
-    for size in range(len(words) - 1, 0, -1):  # longest sub-phrase first, rightmost first
-        for start in range(len(words) - size, -1, -1):
-            k = " ".join(words[start:start + size])
-            if k in table:
-                return table[k]
+    hits = [(size, k not in _QUALIFIERS, start, table[k])
+            for size in range(len(words) - 1, 0, -1)
+            for start in range(len(words) - size + 1)
+            if (k := " ".join(words[start:start + size])) in table]
+    if hits:  # longest phrase, then a real note over a qualifier word ("mint leaves" -> mint), then rightmost
+        return max(hits)[3]
+    if len(key) < 5:  # "pea" must not become "pear"
+        return None
     match = difflib.get_close_matches(key, list(table), n=1, cutoff=0.85)
     return table[match[0]] if match else None

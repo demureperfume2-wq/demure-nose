@@ -1886,8 +1886,7 @@
   "name": "milk",
   "aliases": [
    "milky notes",
-   "almond milk",
-   "coconut milk"
+   "almond milk"
   ],
   "family": "soft amber",
   "tier": "base",
@@ -3478,6 +3477,38 @@
   "family": "floral",
   "tier": "heart",
   "volatility": 74,
+  "tags": [
+   "soft",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "cherry blossom",
+  "aliases": [
+   "sakura"
+  ],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 72,
+  "tags": [
+   "soft",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "linden blossom",
+  "aliases": [
+   "lime blossom",
+   "linden",
+   "tilleul"
+  ],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 72,
   "tags": [
    "soft",
    "floral"

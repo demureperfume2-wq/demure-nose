@@ -35,3 +35,13 @@ def test_generic_and_catalogue_terms_known():
     for raw in ["Woody Notes", "Amberwood", "Coumarin", "Licorice", "Spices", "Whipped Cream",
                 "Akigalawood", "Citruses", "Cyclamen", "Floral Notes", "Davana", "Hedione"]:
         assert normalize_note(raw, a) is not None, raw
+
+
+def test_qualifier_words_do_not_win():
+    a = load_atlas()
+    assert normalize_note("Mint Leaves", a) == "mint"
+    assert normalize_note("Coconut Milk", a) == "coconut"
+    assert normalize_note("Jasmine Tea", a) == "jasmine"
+    assert normalize_note("Cherry Blossom", a) == "cherry blossom"
+    assert normalize_note("Lime Blossom", a) == "linden blossom"
+    assert normalize_note("pea", a) is None

@@ -18,6 +18,7 @@ FOOTER = "Demure Nose · by Demure Fragrance, Accra"
 PAIR_LADDER = [[9, 1], [8, 2], [7, 3], [6, 4], [5, 5]]
 TRIO_LADDER = [[6, 3, 1], [5, 3, 2], [4, 4, 2]]
 TRIO_SEEDS = 50  # trios extend only the best pairs, so 400 items stays fast
+VERSION_WORDS = {"edp", "edt", "edc", "parfum", "extrait", "intense", "elixir"}
 MAX_SIMILARITY = 0.8  # same scent in two versions adds nothing as a blend
 MAX_APPEARANCES = 2  # keep the shortlist varied when one perfume pairs well with everything
 
@@ -33,7 +34,8 @@ def _find(catalog: list[dict], anchor: str) -> dict:
 
 def _stem(name: str) -> str:
     words = name.lower().split()
-    while len(words) > 1 and len(words[-1]) <= 2:  # "Good Girl E" / "Yara A" are versions of one scent
+    # "Good Girl E" / "Yara A" / "Libre EDP" are versions of one scent; "Oud 24" and "Oud 75" are not.
+    while len(words) > 1 and (words[-1] in VERSION_WORDS or (len(words[-1]) <= 2 and words[-1].isalpha())):
         words.pop()
     return " ".join(words)
 
@@ -48,6 +50,30 @@ def _too_similar(x: dict, y: dict) -> bool:
 
 def _base_weight(p: dict) -> int:
     return len(p.get("base", []))
+
+
+def _merge_reasons(trio: list[dict], parts: list[dict]) -> list[str]:
+    """One line per kind of reason for a trio, instead of three pairs' worth."""
+    items: dict[str, list[str]] = {}
+    for part in parts:
+        for line in part["reasons"]:
+            label, _, rest = line.partition(": ")
+            if label in ("Shared bridge", "Classic pairings", "Risk of clash", "Families"):
+                rest = rest.split(" (")[0].split(" and ")[0] if label == "Families" else rest.split(" and ")[0]
+                for item in rest.split(" + ") if label == "Families" else rest.split(", "):
+                    items.setdefault(label, [])
+                    if item not in items[label]:
+                        items[label].append(item)
+    out = []
+    for label in ("Shared bridge", "Classic pairings", "Families", "Risk of clash"):
+        if label in items:
+            vals = items[label]
+            joined = " + ".join(vals) if label == "Families" else ", ".join(vals[:6])
+            more = f" and {len(vals) - 6} more" if label != "Families" and len(vals) > 6 else ""
+            out.append(f"{label}: {joined}{more}")
+    missing = [t for t in ("top", "heart", "base") if not any(p.get(t) for p in trio)]
+    out.append("Covers top, heart and base" if not missing else "Missing tier: " + ", ".join(missing))
+    return out
 
 
 def ratio_ladder(ids: list[str], catalog: list[dict], atlas: dict, heat: bool) -> list[list[int]]:
@@ -73,6 +99,7 @@ def ratio_ladder(ids: list[str], catalog: list[dict], atlas: dict, heat: bool) -
 
 def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str | None = None,
                 size: int = 2, heat: bool = False, top: int = 5, learned: dict | None = None) -> list[dict]:
+    a = _find(catalog, anchor) if anchor else None
     if len(catalog) < 2:
         return []
     learned = learned or {}
@@ -84,8 +111,7 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
             cache[k] = score_pair(x, y, atlas, wheel, heat=heat, learned=learned.get(k, 0.0))
         return cache[k]
 
-    if anchor:
-        a = _find(catalog, anchor)
+    if a:
         pairs = [(a, p) for p in catalog if p["id"] != a["id"]]
     else:
         pairs = list(combinations(catalog, 2))
@@ -105,7 +131,7 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
                 trio = [x, y, z]
                 parts = [pair(m, n) for m, n in combinations(trio, 2)]
                 total = round(sum(s["total"] for s in parts) / 3 + learned.get(k, 0.0), 2)
-                reasons = list(dict.fromkeys(r for s in parts for r in s["reasons"]))
+                reasons = _merge_reasons(trio, parts)
                 results.append({"ids": [p["id"] for p in trio], "names": [p["name"] for p in trio],
                                 "score": {"total": total, "reasons": reasons,
                                           "links": sum(s["links"] for s in parts)}})
@@ -166,13 +192,19 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--testlog", type=Path)
     args = ap.parse_args(argv)
     atlas = load_atlas()
-    catalog, report = load_catalog(args.catalog, atlas)
+    try:
+        catalog, report = load_catalog(args.catalog, atlas)
+    except (ValueError, OSError) as e:
+        raise SystemExit(str(e))
     learned = {}
     if args.testlog and args.testlog.exists():
         from testlog import learned_bonus
         learned = learned_bonus(args.testlog)
     blends = rank_blends(catalog, atlas, load_wheel(), anchor=args.anchor, size=args.size,
                          heat=args.heat, top=args.top, learned=learned)
+    if not blends and len(catalog) >= 2:
+        print("All pairs were skipped as versions of the same scent. Add more distinct perfumes.")
+        return
     print(render_markdown(blends, report))
 
 
