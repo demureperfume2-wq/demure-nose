@@ -1,5 +1,6 @@
 """Load the notes atlas and normalise free-text note names."""
 import difflib
+import re
 import json
 from pathlib import Path
 
@@ -30,6 +31,17 @@ def _lookup(atlas: dict) -> dict[str, str]:
 
 def normalize_note(raw: str, atlas: dict) -> str | None:
     table = _lookup(atlas)
+    if raw and "(" in raw:  # "Agarwood (Oud)": try inside, then outside
+        inner = raw[raw.find("(") + 1:raw.find(")") if ")" in raw else None]
+        outer = raw[:raw.find("(")]
+        for part in (outer, inner):
+            hit = _match(part, table)
+            if hit:
+                return hit
+    return _match(raw, table)
+
+
+def _match(raw: str, table: dict[str, str]) -> str | None:
     key = " ".join(raw.lower().replace("-", " ").split()) if raw else ""
     key_hy = " ".join(raw.lower().split()) if raw else ""
     for k in (key_hy, key, key.rstrip("s")):
@@ -41,5 +53,11 @@ def normalize_note(raw: str, atlas: dict) -> str | None:
         k = " ".join(words)
         if k in table:
             return table[k]
+    words = re.sub(r"[^a-z ]", "", key).split()
+    for size in range(len(words) - 1, 0, -1):  # longest sub-phrase first, rightmost first
+        for start in range(len(words) - size, -1, -1):
+            k = " ".join(words[start:start + size])
+            if k in table:
+                return table[k]
     match = difflib.get_close_matches(key, list(table), n=1, cutoff=0.85)
     return table[match[0]] if match else None

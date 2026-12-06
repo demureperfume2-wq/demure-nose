@@ -70,4 +70,5 @@ def score_pair(a: dict, b: dict, atlas: dict, wheel: list[str], heat: bool = Fal
 
     return {"total": total, "bridge": round(bridge, 2), "family": round(family, 2),
             "balance": round(balance, 2), "clash": round(clash, 2), "learned": learned,
+            "links": len(shared) + len(links),
             "reasons": reasons}

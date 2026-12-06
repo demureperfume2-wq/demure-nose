@@ -79,3 +79,51 @@ def test_400_trios_fast(ctx):
     t = time.time()
     res = rank_blends(big, atlas, wheel, size=3)
     assert len(res) == 5 and time.time() - t < 10
+
+
+def test_results_diverse(ctx):
+    atlas, wheel, _, _ = ctx
+    from collections import Counter
+    extras = ["vanilla", "amber", "iris", "jasmine", "sandalwood", "oud", "incense"]
+    cat = [{"id": "H", "name": "H", "top": ["bergamot"], "heart": ["rose"], "base": ["musk", "patchouli"]}]
+    cat += [{"id": f"P{i}", "name": f"P{i}", "top": ["bergamot"], "heart": ["rose"], "base": [e, "musk"]}
+            for i, e in enumerate(extras)]
+    counts = Counter(i for b in rank_blends(cat, atlas, wheel, top=5) for i in b["ids"])
+    assert max(counts.values()) <= 2
+
+
+def test_tiebreak_prefers_more_links(ctx):
+    atlas, wheel, _, _ = ctx
+    a = {"id": "A", "name": "A", "top": ["bergamot"], "heart": ["rose"], "base": ["musk", "patchouli", "vanilla"]}
+    thin = {"id": "T", "name": "T", "top": ["bergamot"], "heart": ["rose"], "base": ["musk"]}
+    rich = dict(thin, id="R", name="R", top=["bergamot", "pink pepper"])
+    res = rank_blends([a, thin, rich], atlas, wheel, anchor="A")
+    assert res[0]["score"]["total"] == res[1]["score"]["total"]
+    assert res[0]["ids"] == ["A", "R"]
+
+
+def test_near_identical_not_paired(ctx):
+    atlas, wheel, _, _ = ctx
+    a = {"id": "A", "name": "Good Girl", "top": ["almond"], "heart": ["jasmine", "tuberose"], "base": ["tonka bean", "chocolate"]}
+    a2 = dict(a, id="A2", name="Good Girl E")
+    other = {"id": "O", "name": "O", "top": ["bergamot"], "heart": ["rose"], "base": ["vanilla", "musk"]}
+    ids = [set(b["ids"]) for b in rank_blends([a, a2, other], atlas, wheel, top=5)]
+    assert {"A", "A2"} not in ids
+
+
+def test_same_name_variants_not_paired(ctx):
+    atlas, wheel, _, _ = ctx
+    a = {"id": "A", "name": "Good Girl", "top": ["almond"], "heart": ["jasmine"], "base": ["tonka bean"]}
+    b = {"id": "B", "name": "Good Girl E", "top": ["bergamot"], "heart": ["rose"], "base": ["vanilla"]}
+    c = {"id": "C", "name": "Other", "top": ["lemon"], "heart": ["iris"], "base": ["musk"]}
+    assert {"A", "B"} not in [set(r["ids"]) for r in rank_blends([a, b, c], atlas, wheel)]
+
+
+def test_variant_blends_not_repeated(ctx):
+    atlas, wheel, _, _ = ctx
+    gg = {"top": ["almond"], "heart": ["jasmine", "tuberose"], "base": ["tonka bean", "chocolate"]}
+    cat = [dict(gg, id="G1", name="Good Girl"), dict(gg, id="G2", name="Good Girl E", top=["coffee"]),
+           {"id": "X", "name": "Amber X", "top": ["almond"], "heart": ["jasmine"], "base": ["vanilla", "amber"]},
+           {"id": "Y", "name": "Rose Y", "top": ["bergamot"], "heart": ["rose"], "base": ["musk"]}]
+    stems = [frozenset(n.lower().removesuffix(" e") for n in r["names"]) for r in rank_blends(cat, atlas, wheel)]
+    assert len(stems) == len(set(stems))

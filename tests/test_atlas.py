@@ -18,3 +18,20 @@ def test_normalize_variants():
     assert normalize_note("bergamote", a) == "bergamot"
     assert normalize_note("Madagascar Vanilla", a) == "vanilla"
     assert normalize_note("xyzzy", a) is None
+
+
+def test_normalize_compound_names():
+    a = load_atlas()
+    assert normalize_note("Agarwood (Oud)", a) == "oud"
+    assert normalize_note("Ambrette (Musk Mallow)", a) == "ambrette"
+    assert normalize_note("Sour Cherry", a) == "cherry"
+    assert normalize_note("Indonesian Patchouli Leaf", a) == "patchouli"
+    assert normalize_note("African Orange Flower", a) == "orange blossom"
+    assert normalize_note("Vanilla Pod", a) == "vanilla"
+
+
+def test_generic_and_catalogue_terms_known():
+    a = load_atlas()
+    for raw in ["Woody Notes", "Amberwood", "Coumarin", "Licorice", "Spices", "Whipped Cream",
+                "Akigalawood", "Citruses", "Cyclamen", "Floral Notes", "Davana", "Hedione"]:
+        assert normalize_note(raw, a) is not None, raw

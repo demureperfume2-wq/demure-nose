@@ -18,6 +18,8 @@ FOOTER = "Demure Nose · by Demure Fragrance, Accra"
 PAIR_LADDER = [[9, 1], [8, 2], [7, 3], [6, 4], [5, 5]]
 TRIO_LADDER = [[6, 3, 1], [5, 3, 2], [4, 4, 2]]
 TRIO_SEEDS = 50  # trios extend only the best pairs, so 400 items stays fast
+MAX_SIMILARITY = 0.8  # same scent in two versions adds nothing as a blend
+MAX_APPEARANCES = 2  # keep the shortlist varied when one perfume pairs well with everything
 
 
 def _find(catalog: list[dict], anchor: str) -> dict:
@@ -27,6 +29,21 @@ def _find(catalog: list[dict], anchor: str) -> dict:
             return p
     closest = difflib.get_close_matches(anchor, [p["name"] for p in catalog], n=3, cutoff=0)
     raise SystemExit(f'Anchor "{anchor}" not found. Closest: {", ".join(closest)}')
+
+
+def _stem(name: str) -> str:
+    words = name.lower().split()
+    while len(words) > 1 and len(words[-1]) <= 2:  # "Good Girl E" / "Yara A" are versions of one scent
+        words.pop()
+    return " ".join(words)
+
+
+def _too_similar(x: dict, y: dict) -> bool:
+    if _stem(x.get("name", x["id"])) == _stem(y.get("name", y["id"])):
+        return True
+    nx = {n for t in ("top", "heart", "base") for n in x.get(t, [])}
+    ny = {n for t in ("top", "heart", "base") for n in y.get(t, [])}
+    return bool(nx | ny) and len(nx & ny) / len(nx | ny) >= MAX_SIMILARITY
 
 
 def _base_weight(p: dict) -> int:
@@ -72,7 +89,9 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
         pairs = [(a, p) for p in catalog if p["id"] != a["id"]]
     else:
         pairs = list(combinations(catalog, 2))
-    scored = sorted(((pair(x, y)["total"], x, y) for x, y in pairs), key=lambda t: -t[0])
+    pairs = [(x, y) for x, y in pairs if not _too_similar(x, y)]
+    scored = sorted(((pair(x, y)["total"], x, y) for x, y in pairs),
+                    key=lambda t: (-t[0], -pair(t[1], t[2])["links"]))
 
     results = []
     if size == 3 and len(catalog) >= 3:
@@ -80,7 +99,7 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
         for _, x, y in scored[:TRIO_SEEDS]:
             for z in catalog:
                 k = frozenset((x["id"], y["id"], z["id"]))
-                if len(k) < 3 or k in seen:
+                if len(k) < 3 or k in seen or _too_similar(x, z) or _too_similar(y, z):
                     continue
                 seen.add(k)
                 trio = [x, y, z]
@@ -88,13 +107,29 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
                 total = round(sum(s["total"] for s in parts) / 3 + learned.get(k, 0.0), 2)
                 reasons = list(dict.fromkeys(r for s in parts for r in s["reasons"]))
                 results.append({"ids": [p["id"] for p in trio], "names": [p["name"] for p in trio],
-                                "score": {"total": total, "reasons": reasons}})
+                                "score": {"total": total, "reasons": reasons,
+                                          "links": sum(s["links"] for s in parts)}})
     else:
         for total, x, y in scored:
             results.append({"ids": [x["id"], y["id"]], "names": [x["name"], y["name"]],
                             "score": pair(x, y)})
-    results.sort(key=lambda r: -r["score"]["total"])
-    results = results[:top]
+    results.sort(key=lambda r: (-r["score"]["total"], -r["score"]["links"]))
+    if anchor:
+        results = results[:top]
+    else:
+        picked, used, seen_sets = [], {}, set()
+        for r in results:
+            stems = [_stem(n) for n in r["names"]]
+            if frozenset(stems) in seen_sets:
+                continue
+            if all(used.get(st, 0) < MAX_APPEARANCES for st in stems):
+                picked.append(r)
+                seen_sets.add(frozenset(stems))
+                for st in stems:
+                    used[st] = used.get(st, 0) + 1
+            if len(picked) == top:
+                break
+        results = picked
     for r in results:
         r["ladder"] = ratio_ladder(r["ids"], catalog, atlas, heat)
     return results

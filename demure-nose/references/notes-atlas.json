@@ -19,7 +19,9 @@
    "oakmoss",
    "patchouli",
    "tea",
-   "vetiver"
+   "vetiver",
+   "woody notes",
+   "hedione"
   ],
   "clashes_with": []
  },
@@ -64,7 +66,8 @@
  {
   "name": "orange",
   "aliases": [
-   "sweet orange"
+   "sweet orange",
+   "bitter orange"
   ],
   "family": "citrus",
   "tier": "top",
@@ -537,7 +540,8 @@
   "aliases": [
    "marine",
    "aquatic",
-   "ocean"
+   "ocean",
+   "water notes"
   ],
   "family": "water",
   "tier": "top",
@@ -919,7 +923,9 @@
    "sweet",
    "candy"
   ],
-  "pairs_with": [],
+  "pairs_with": [
+   "whipped cream"
+  ],
   "clashes_with": [
    "artemisia"
   ]
@@ -1142,7 +1148,9 @@
    "raspberry",
    "saffron",
    "sandalwood",
-   "vanilla"
+   "vanilla",
+   "amberwood",
+   "davana"
   ],
   "clashes_with": []
  },
@@ -1151,7 +1159,8 @@
   "aliases": [
    "jasmine sambac",
    "sambac",
-   "jasmin"
+   "jasmin",
+   "jasmine petals"
   ],
   "family": "floral",
   "tier": "heart",
@@ -1460,7 +1469,8 @@
    "rose",
    "sandalwood",
    "vetiver",
-   "violet"
+   "violet",
+   "woody notes"
   ],
   "clashes_with": []
  },
@@ -1479,7 +1489,8 @@
   "pairs_with": [
    "iris",
    "leather",
-   "mimosa"
+   "mimosa",
+   "licorice"
   ],
   "clashes_with": []
  },
@@ -1567,7 +1578,10 @@
  },
  {
   "name": "cinnamon",
-  "aliases": [],
+  "aliases": [
+   "cassia",
+   "ceylon cinnamon"
+  ],
   "family": "floral amber",
   "tier": "heart",
   "volatility": 60,
@@ -1645,7 +1659,8 @@
   ],
   "pairs_with": [
    "orange blossom",
-   "tobacco"
+   "tobacco",
+   "beeswax"
   ],
   "clashes_with": []
  },
@@ -1686,7 +1701,9 @@
    "tobacco",
    "tonka bean",
    "tuberose",
-   "ylang-ylang"
+   "ylang-ylang",
+   "amberwood",
+   "whipped cream"
   ],
   "clashes_with": [
    "eucalyptus",
@@ -1696,7 +1713,8 @@
  {
   "name": "tonka bean",
   "aliases": [
-   "tonka"
+   "tonka",
+   "coumarin"
   ],
   "family": "soft amber",
   "tier": "base",
@@ -1712,7 +1730,8 @@
    "coffee",
    "lavender",
    "tobacco",
-   "vanilla"
+   "vanilla",
+   "licorice"
   ],
   "clashes_with": []
  },
@@ -1732,7 +1751,8 @@
   "pairs_with": [
    "coffee",
    "praline",
-   "vanilla"
+   "vanilla",
+   "whipped cream"
   ],
   "clashes_with": [
    "basil",
@@ -1849,7 +1869,8 @@
  {
   "name": "sugar",
   "aliases": [
-   "brown sugar"
+   "brown sugar",
+   "candy"
   ],
   "family": "soft amber",
   "tier": "base",
@@ -1864,7 +1885,9 @@
  {
   "name": "milk",
   "aliases": [
-   "milky notes"
+   "milky notes",
+   "almond milk",
+   "coconut milk"
   ],
   "family": "soft amber",
   "tier": "base",
@@ -1891,7 +1914,9 @@
  },
  {
   "name": "rum",
-  "aliases": [],
+  "aliases": [
+   "liquor"
+  ],
   "family": "soft amber",
   "tier": "heart",
   "volatility": 60,
@@ -1988,7 +2013,9 @@
  {
   "name": "amber",
   "aliases": [
-   "ambre"
+   "ambre",
+   "resins",
+   "resin"
   ],
   "family": "amber",
   "tier": "base",
@@ -2121,7 +2148,9 @@
   "aliases": [
    "ambroxan",
    "ambrox",
-   "grey amber"
+   "grey amber",
+   "ambrofix",
+   "white amber"
   ],
   "family": "amber",
   "tier": "base",
@@ -2142,7 +2171,9 @@
  },
  {
   "name": "elemi",
-  "aliases": [],
+  "aliases": [
+   "elemi resin"
+  ],
   "family": "amber",
   "tier": "top",
   "volatility": 80,
@@ -2178,7 +2209,8 @@
    "rose",
    "saffron",
    "sandalwood",
-   "whiskey"
+   "whiskey",
+   "amberwood"
   ],
   "clashes_with": [
    "calone",
@@ -2234,7 +2266,9 @@
    "rum",
    "tonka bean",
    "vanilla",
-   "whiskey"
+   "whiskey",
+   "davana",
+   "beeswax"
   ],
   "clashes_with": [
    "calone",
@@ -2292,7 +2326,8 @@
    "raspberry",
    "rose",
    "sandalwood",
-   "tea"
+   "tea",
+   "hedione"
   ],
   "clashes_with": []
  },
@@ -2469,7 +2504,10 @@
  },
  {
   "name": "rosewood",
-  "aliases": [],
+  "aliases": [
+   "brazilian rosewood",
+   "palisander rosewood"
+  ],
   "family": "woods",
   "tier": "heart",
   "volatility": 62,
@@ -2482,7 +2520,9 @@
  },
  {
   "name": "teak",
-  "aliases": [],
+  "aliases": [
+   "teak wood"
+  ],
   "family": "woods",
   "tier": "base",
   "volatility": 30,
@@ -2587,7 +2627,8 @@
    "oakmoss",
    "plum",
    "rose",
-   "vanilla"
+   "vanilla",
+   "amberwood"
   ],
   "clashes_with": []
  },
@@ -2626,7 +2667,8 @@
    "grapefruit",
    "iris",
    "mint",
-   "pink pepper"
+   "pink pepper",
+   "woody notes"
   ],
   "clashes_with": []
  },
@@ -2941,6 +2983,504 @@
   "volatility": 55,
   "tags": [
    "toasty"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "woody notes",
+  "aliases": [
+   "woodsy notes",
+   "woods",
+   "white woods"
+  ],
+  "family": "woods",
+  "tier": "base",
+  "volatility": 25,
+  "tags": [
+   "woody",
+   "dry"
+  ],
+  "pairs_with": [
+   "vetiver",
+   "iris",
+   "bergamot"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "amberwood",
+  "aliases": [
+   "ambery woods"
+  ],
+  "family": "woody amber",
+  "tier": "base",
+  "volatility": 20,
+  "tags": [
+   "ambery",
+   "woody",
+   "dry"
+  ],
+  "pairs_with": [
+   "oud",
+   "patchouli",
+   "vanilla",
+   "rose"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "spicy notes",
+  "aliases": [
+   "spices",
+   "spice"
+  ],
+  "family": "floral amber",
+  "tier": "heart",
+  "volatility": 60,
+  "tags": [
+   "warm",
+   "spicy"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "floral notes",
+  "aliases": [
+   "white flowers",
+   "flowers"
+  ],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 68,
+  "tags": [
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "fruity notes",
+  "aliases": [
+   "fruits",
+   "tropical fruits",
+   "candied fruits"
+  ],
+  "family": "fruity",
+  "tier": "top",
+  "volatility": 85,
+  "tags": [
+   "fruity"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "citrus notes",
+  "aliases": [
+   "citruses",
+   "citrus"
+  ],
+  "family": "citrus",
+  "tier": "top",
+  "volatility": 92,
+  "tags": [
+   "citrus"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "licorice",
+  "aliases": [
+   "liquorice"
+  ],
+  "family": "floral amber",
+  "tier": "heart",
+  "volatility": 55,
+  "tags": [
+   "anise",
+   "sweet"
+  ],
+  "pairs_with": [
+   "violet",
+   "tonka bean"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "whipped cream",
+  "aliases": [
+   "cream",
+   "chantilly"
+  ],
+  "family": "soft amber",
+  "tier": "base",
+  "volatility": 40,
+  "tags": [
+   "creamy",
+   "sweet"
+  ],
+  "pairs_with": [
+   "vanilla",
+   "strawberry",
+   "caramel"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "akigalawood",
+  "aliases": [],
+  "family": "woods",
+  "tier": "base",
+  "volatility": 25,
+  "tags": [
+   "spicy",
+   "woody"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "cyclamen",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 72,
+  "tags": [
+   "watery",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "davana",
+  "aliases": [],
+  "family": "fruity",
+  "tier": "heart",
+  "volatility": 65,
+  "tags": [
+   "boozy",
+   "fruity"
+  ],
+  "pairs_with": [
+   "rose",
+   "tobacco"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "chamomile",
+  "aliases": [],
+  "family": "aromatic",
+  "tier": "heart",
+  "volatility": 70,
+  "tags": [
+   "apple",
+   "herbal"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "mahogany",
+  "aliases": [],
+  "family": "woods",
+  "tier": "base",
+  "volatility": 28,
+  "tags": [
+   "dark",
+   "woody"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "hawthorn",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 70,
+  "tags": [
+   "almond",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "marigold",
+  "aliases": [
+   "tagetes"
+  ],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 68,
+  "tags": [
+   "green",
+   "fruity",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "datura",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 62,
+  "tags": [
+   "narcotic",
+   "white",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "seaweed",
+  "aliases": [
+   "algae"
+  ],
+  "family": "water",
+  "tier": "heart",
+  "volatility": 70,
+  "tags": [
+   "marine",
+   "iodine"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "hedione",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 70,
+  "tags": [
+   "airy",
+   "jasmine"
+  ],
+  "pairs_with": [
+   "bergamot",
+   "musk"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "chestnut",
+  "aliases": [
+   "marron glace"
+  ],
+  "family": "soft amber",
+  "tier": "heart",
+  "volatility": 55,
+  "tags": [
+   "nutty",
+   "sweet"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "dried fruits",
+  "aliases": [],
+  "family": "fruity",
+  "tier": "heart",
+  "volatility": 60,
+  "tags": [
+   "jammy",
+   "dark"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "nectarine",
+  "aliases": [],
+  "family": "fruity",
+  "tier": "top",
+  "volatility": 85,
+  "tags": [
+   "juicy"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "hyacinth",
+  "aliases": [
+   "hiacynth"
+  ],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 68,
+  "tags": [
+   "green",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "mignonette",
+  "aliases": [
+   "reseda"
+  ],
+  "family": "green",
+  "tier": "heart",
+  "volatility": 70,
+  "tags": [
+   "green",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "allspice",
+  "aliases": [
+   "pimento"
+  ],
+  "family": "floral amber",
+  "tier": "heart",
+  "volatility": 60,
+  "tags": [
+   "warm",
+   "clove"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "kiwi",
+  "aliases": [],
+  "family": "fruity",
+  "tier": "top",
+  "volatility": 88,
+  "tags": [
+   "green",
+   "juicy"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "oak",
+  "aliases": [
+   "oakwood"
+  ],
+  "family": "woods",
+  "tier": "base",
+  "volatility": 28,
+  "tags": [
+   "woody",
+   "tannic"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "beeswax",
+  "aliases": [],
+  "family": "soft amber",
+  "tier": "base",
+  "volatility": 35,
+  "tags": [
+   "honeyed",
+   "waxy"
+  ],
+  "pairs_with": [
+   "honey",
+   "tobacco"
+  ],
+  "clashes_with": []
+ },
+ {
+  "name": "sweet pea",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 72,
+  "tags": [
+   "airy",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "solar notes",
+  "aliases": [
+   "sun"
+  ],
+  "family": "soft floral",
+  "tier": "heart",
+  "volatility": 60,
+  "tags": [
+   "warm",
+   "sunny"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "cake",
+  "aliases": [
+   "cupcake",
+   "biscuit"
+  ],
+  "family": "soft amber",
+  "tier": "base",
+  "volatility": 40,
+  "tags": [
+   "bakery",
+   "sweet"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "gourmand accord",
+  "aliases": [
+   "gourmand"
+  ],
+  "family": "soft amber",
+  "tier": "base",
+  "volatility": 35,
+  "tags": [
+   "sweet",
+   "edible"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "apple blossom",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 74,
+  "tags": [
+   "fresh",
+   "floral"
+  ],
+  "pairs_with": [],
+  "clashes_with": []
+ },
+ {
+  "name": "peach blossom",
+  "aliases": [],
+  "family": "floral",
+  "tier": "heart",
+  "volatility": 74,
+  "tags": [
+   "soft",
+   "floral"
   ],
   "pairs_with": [],
   "clashes_with": []
