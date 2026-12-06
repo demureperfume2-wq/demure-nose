@@ -11,3 +11,9 @@
 ## Order of a customer layering suggestion
 
 Give the base-heavy perfume first, then the lighter one, with spray counts (for example 2 + 1) that follow the chosen ratio rung.
+
+
+## Two ways to layer
+
+- **Amplify**: two scents of the same character, to make one facet richer, such as a `vanilla` perfume under another gourmand [S16].
+- **Lift and anchor**: a lighter scent over a deeper one. Houses that design for layering describe their combiners by what they add: warmth, a twist of citrus, or freshness [S15].

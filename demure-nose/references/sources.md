@@ -14,3 +14,6 @@
 - [S12] Nykaa, perfume in heat: https://www.nykaa.com/beauty-blog/why-perfume-doesnt-last-in-heat
 - [S13] Lazada, perfume in tropical humidity: https://www.lazada.com.ph/blog/?p=10276
 - [S14] IFRA, understanding the standards: https://ifrafragrance.org/understanding-standards
+
+- [S15] Jo Malone London, scent layering: https://www.jomalone.co.uk/scent-layering
+- [S16] Elite Daily, Kayali layering: https://www.elitedaily.com/beauty/kayali-vanilla28-layering

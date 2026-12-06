@@ -21,6 +21,15 @@ python demure-nose/scripts/blend.py --catalog demure-nose/examples/sample-catalo
 
 `python -m pytest`
 
+## Benchmark
+
+`python benchmark/run.py` checks whether published layering pairs score above random pairs (0.50 is chance). `benchmark/published-pairs.json` lists 21 pairs from five houses, with sources. Results on 6 December 2026: with house-stated notes only, amplify 0.52 and contrast 0.57; with the unverified extra notes, amplify 0.64 and contrast 0.50. Neither rule is a judge yet, which is why the skill tells the model to judge the shortlist and leaves the decision to the perfumer's nose.
+
+## Changes
+
+- 0.2: a second scoring style (lift and anchor), a mixed shortlist (`--style`), the benchmark, and a workflow where the model judges the shortlist.
+- 0.1: first release.
+
 ## Licence and credit
 
 Code: Apache 2.0 (`LICENSE`). Docs and notes atlas: CC BY 4.0 (`LICENSE-docs`). Keep the `NOTICE` file and credit **"Demure Nose by Demure Fragrance, Accra"** in anything you share.

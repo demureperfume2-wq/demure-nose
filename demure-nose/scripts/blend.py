@@ -12,8 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas import load_atlas, load_wheel  # noqa: E402
 from catalog import load_catalog  # noqa: E402
-from score import score_pair  # noqa: E402
+from score import score_blend, score_contrast, score_pair  # noqa: E402
 
+STYLE_LABEL = {"contrast": "lift and anchor (two different characters that complete each other)",
+               "amplify": "amplify (two similar characters, more of the same)"}
 FOOTER = "Demure Nose · by Demure Fragrance, Accra"
 PAIR_LADDER = [[9, 1], [8, 2], [7, 3], [6, 4], [5, 5]]
 TRIO_LADDER = [[6, 3, 1], [5, 3, 2], [4, 4, 2]]
@@ -98,29 +100,34 @@ def ratio_ladder(ids: list[str], catalog: list[dict], atlas: dict, heat: bool) -
 
 
 def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str | None = None,
-                size: int = 2, heat: bool = False, top: int = 5, learned: dict | None = None) -> list[dict]:
+                size: int = 2, heat: bool = False, top: int = 5, learned: dict | None = None,
+                style: str = "amplify") -> list[dict]:
+    """style: "amplify" (similar scents), "contrast" (lift and anchor), or "mix" (alternates the two)."""
     a = _find(catalog, anchor) if anchor else None
     if len(catalog) < 2:
         return []
     learned = learned or {}
-    cache: dict[frozenset, dict] = {}
+    cache: dict[tuple, dict] = {}
 
-    def pair(x: dict, y: dict) -> dict:
-        k = frozenset((x["id"], y["id"]))
-        if k not in cache:
-            cache[k] = score_pair(x, y, atlas, wheel, heat=heat, learned=learned.get(k, 0.0))
-        return cache[k]
+    def pair(x: dict, y: dict, s: str | None = None) -> dict:
+        s = s or ("best" if style == "mix" else style)
+        ids = frozenset((x["id"], y["id"]))
+        if (ids, s) not in cache:
+            bonus = learned.get(ids, 0.0)
+            cache[ids, s] = (score_blend(x, y, atlas, wheel, heat=heat, learned=bonus) if s == "best" else
+                             score_contrast(x, y, atlas, wheel, learned=bonus) if s == "contrast" else
+                             {**score_pair(x, y, atlas, wheel, heat=heat, learned=bonus), "style": "amplify"})
+        return cache[ids, s]
 
     if a:
         pairs = [(a, p) for p in catalog if p["id"] != a["id"]]
     else:
         pairs = list(combinations(catalog, 2))
     pairs = [(x, y) for x, y in pairs if not _too_similar(x, y)]
-    scored = sorted(((pair(x, y)["total"], x, y) for x, y in pairs),
-                    key=lambda t: (-t[0], -pair(t[1], t[2])["links"]))
-
     results = []
     if size == 3 and len(catalog) >= 3:
+        scored = sorted(((pair(x, y)["total"], x, y) for x, y in pairs),
+                        key=lambda t: (-t[0], -pair(t[1], t[2])["links"]))
         seen = set()
         for _, x, y in scored[:TRIO_SEEDS]:
             for z in catalog:
@@ -136,10 +143,19 @@ def rank_blends(catalog: list[dict], atlas: dict, wheel: list[str], anchor: str 
                                 "score": {"total": total, "reasons": reasons,
                                           "links": sum(s["links"] for s in parts)}})
     else:
-        for total, x, y in scored:
-            results.append({"ids": [x["id"], y["id"]], "names": [x["name"], y["name"]],
-                            "score": pair(x, y)})
-    results.sort(key=lambda r: (-r["score"]["total"], -r["score"]["links"]))
+        def ranked(s: str) -> list[dict]:
+            out = [{"ids": [x["id"], y["id"]], "names": [x["name"], y["name"]], "score": pair(x, y, s)}
+                   for x, y in pairs]
+            return sorted(out, key=lambda r: (-r["score"]["total"], -r["score"]["links"]))
+        if style == "mix":  # the variety filter below drops a pair's second appearance
+            amp = ranked("amplify")
+            # a contrast pick is shown only when a known pairing backs it: without one the score is a guess
+            con = [r for r in ranked("contrast") if r["score"]["link"] > 0]
+            results = [r for i in range(len(pairs)) for r in amp[i:i + 1] + con[i:i + 1]]
+        else:
+            results = ranked(style)
+    if size == 3:
+        results.sort(key=lambda r: (-r["score"]["total"], -r["score"]["links"]))
     # Keep the shortlist varied: no repeated scent pair, each scent at most twice (the anchor is exempt).
     picked, used, seen_sets = [], {}, set()
     for r in results:
@@ -165,6 +181,8 @@ def render_markdown(blends: list[dict], unknown_report: dict) -> str:
         lines.append("Need at least 2 perfumes to suggest a blend.")
     for i, b in enumerate(blends, 1):
         lines.append(f"## {i}. {' + '.join(b['names'])} (score {b['score']['total']:.2f})")
+        if b["score"].get("style"):
+            lines.append("- Style: " + STYLE_LABEL[b["score"]["style"]])
         lines += [f"- {r}" for r in b["score"]["reasons"]]
         lines.append("- Ratios to try (parts, same order): " + " · ".join(":".join(map(str, r)) for r in b["ladder"]))
         lines.append("")
@@ -188,6 +206,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--heat", action="store_true")
     ap.add_argument("--top", type=int, default=5)
     ap.add_argument("--testlog", type=Path)
+    ap.add_argument("--style", choices=("mix", "contrast", "amplify"), default="mix",
+                    help="mix (default): lift-and-anchor pairs with some amplify pairs; or one style only")
     args = ap.parse_args(argv)
     atlas = load_atlas()
     try:
@@ -199,7 +219,7 @@ def main(argv: list[str] | None = None) -> None:
         from testlog import learned_bonus
         learned = learned_bonus(args.testlog)
     blends = rank_blends(catalog, atlas, load_wheel(), anchor=args.anchor, size=args.size,
-                         heat=args.heat, top=args.top, learned=learned)
+                         heat=args.heat, top=args.top, learned=learned, style=args.style)
     if not blends and len(catalog) >= 2:
         print("All pairs were skipped as versions of the same scent. Add more distinct perfumes.")
         return
